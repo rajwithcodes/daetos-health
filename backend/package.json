@@ -1,0 +1,43 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate",
+    "db:seed": "node prisma/seed.js",
+    "test:verify": "node tests/config/verify-test-prisma.js",
+    "test:migrate": "node tests/scripts/migrate-test-db.js",
+    "test:seed:rbac": "node tests/scripts/seed-test-rbac.js",
+    "test:seed:fixtures": "node tests/scripts/seed-test-fixtures.js",
+    "test:seed": "npm run test:seed:rbac && npm run test:seed:fixtures",
+    "test:setup": "npm run test:migrate && npm run test:seed && npm run test:verify",
+    "test:integration": "node --test --test-concurrency=1 tests/integration/*.test.js",
+    "test": "npm run test:verify && npm run test:integration"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "pg": "^8.23.1",
+    "prisma": "^6.19.3",
+    "supertest": "^7.3.2"
+  }
+}

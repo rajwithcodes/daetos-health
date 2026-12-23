@@ -1,0 +1,320 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==============================
+// ENUMS
+// ==============================
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum TenantStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum SessionStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum PatientStatus {
+  ACTIVE
+  INACTIVE
+  MERGED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  UNKNOWN
+}
+
+// ==============================
+// TENANT
+// ==============================
+
+model Tenant {
+  id     String       @id @default(uuid()) @db.Uuid
+  name   String
+  slug   String       @unique
+  status TenantStatus @default(ACTIVE)
+
+  hospitals       Hospital[]
+  users           User[]
+  patients        Patient[]
+  patientSequence PatientSequence?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tenants")
+}
+
+// ==============================
+// HOSPITAL
+// ==============================
+
+model Hospital {
+  id       String  @id @default(uuid()) @db.Uuid
+  tenantId String  @db.Uuid
+  name     String
+  code     String
+  address  String?
+  phone    String?
+  email    String?
+  isActive Boolean @default(true)
+
+  tenant      Tenant       @relation(fields: [tenantId], references: [id])
+  departments Department[]
+  userRoles   UserRole[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@map("hospitals")
+}
+
+// ==============================
+// DEPARTMENT
+// ==============================
+
+model Department {
+  id          String  @id @default(uuid()) @db.Uuid
+  hospitalId  String  @db.Uuid
+  name        String
+  code        String?
+  description String?
+
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([hospitalId, name])
+  @@index([hospitalId])
+  @@map("departments")
+}
+
+// ==============================
+// USER
+// ==============================
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  tenantId     String     @db.Uuid
+  name         String
+  email        String?
+  phone        String?
+  passwordHash String
+  status       UserStatus @default(ACTIVE)
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id])
+  userRoles UserRole[]
+  sessions  Session[]
+  auditLogs AuditLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, email])
+  @@unique([tenantId, phone])
+  @@index([tenantId])
+  @@map("users")
+}
+
+// ==============================
+// ROLE
+// ==============================
+
+model Role {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String
+  description String?
+
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name])
+  @@map("roles")
+}
+
+// ==============================
+// PERMISSION
+// ==============================
+
+model Permission {
+  id          String  @id @default(uuid()) @db.Uuid
+  key         String  @unique
+  description String?
+
+  rolePermissions RolePermission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("permissions")
+}
+
+// ==============================
+// USER ROLE
+// ==============================
+
+model UserRole {
+  id         String  @id @default(uuid()) @db.Uuid
+  userId     String  @db.Uuid
+  roleId     String  @db.Uuid
+  hospitalId String? @db.Uuid
+
+  user     User      @relation(fields: [userId], references: [id])
+  role     Role      @relation(fields: [roleId], references: [id])
+  hospital Hospital? @relation(fields: [hospitalId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, roleId, hospitalId])
+  @@index([roleId])
+  @@index([hospitalId])
+  @@map("user_roles")
+}
+
+// ==============================
+// ROLE PERMISSION
+// ==============================
+
+model RolePermission {
+  id           String @id @default(uuid()) @db.Uuid
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// ==============================
+// SESSION
+// ==============================
+
+model Session {
+  id               String        @id @default(uuid()) @db.Uuid
+  userId           String        @db.Uuid
+  refreshTokenHash String        @unique
+  deviceName       String?
+  deviceType       String?
+  ipAddress        String?
+  userAgent        String?
+  status           SessionStatus @default(ACTIVE)
+  expiresAt        DateTime
+  revokedAt        DateTime?
+
+  user User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, status])
+  @@map("sessions")
+}
+
+// ==============================
+// AUDIT LOG
+// ==============================
+
+model AuditLog {
+  id         String  @id @default(uuid()) @db.Uuid
+  userId     String? @db.Uuid
+  action     String
+  entityType String
+  entityId   String?
+  ipAddress  String?
+  metadata   Json?
+
+  user User? @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ==============================
+// PATIENT
+// ==============================
+
+model Patient {
+  id       String @id @default(uuid()) @db.Uuid
+  tenantId String @db.Uuid
+  uhid     String
+
+  firstName  String
+  middleName String?
+  lastName   String?
+
+  phone          String?
+  alternatePhone String?
+  email          String?
+
+  dateOfBirth DateTime? @db.Date
+  gender      Gender    @default(UNKNOWN)
+  bloodGroup  String?
+
+  addressLine1 String?
+  addressLine2 String?
+  city         String?
+  district     String?
+  state        String?
+  postalCode   String?
+
+  emergencyContactName  String?
+  emergencyContactPhone String?
+
+  status PatientStatus @default(ACTIVE)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, uhid])
+  @@index([tenantId, phone])
+  @@index([tenantId, firstName, lastName])
+  @@map("patients")
+}
+
+// ==============================
+// PATIENT SEQUENCE
+// ==============================
+
+model PatientSequence {
+  id        String @id @default(uuid()) @db.Uuid
+  tenantId  String @unique @db.Uuid
+  nextValue Int    @default(1)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  updatedAt DateTime @updatedAt
+
+  @@map("patient_sequences")
+}

@@ -1,0 +1,251 @@
+require("../config/test-env");
+
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const request = require("supertest");
+const { Client } = require("pg");
+
+const { verifyTestPrisma } = require("../config/verify-test-prisma");
+const { databaseUrl } = require("../config/test-env");
+
+const prisma = require("../../src/config/database");
+const app = require("../../src/app");
+
+const tenantSlug = "daetos-test-hospital";
+const testEmail = "test-admin@daetos.test";
+
+let hospitalId;
+let patientId;
+let accessToken;
+let dbClient;
+let databaseVerified = false;
+let triggerCreated = false;
+
+before(async () => {
+    await verifyTestPrisma();
+    databaseVerified = true;
+
+    const hospital = await prisma.hospital.findFirst({
+        where: {
+            code: "TEST001",
+            tenant: { slug: tenantSlug },
+            isActive: true,
+        },
+        select: { id: true },
+    });
+
+    assert.ok(hospital, "Test hospital fixture is missing");
+    hospitalId = hospital.id;
+
+    assert.ok(
+        process.env.TEST_USER_PASSWORD,
+        "TEST_USER_PASSWORD is missing"
+    );
+});
+
+after(async () => {
+    try {
+        if (dbClient && triggerCreated) {
+            await dbClient.query("BEGIN");
+
+            try {
+                await dbClient.query(`
+                    DROP TRIGGER IF EXISTS
+                    test_patient_audit_failure_trigger
+                    ON public.audit_logs
+                `);
+
+                await dbClient.query(`
+                    DROP FUNCTION IF EXISTS
+                    public.test_patient_audit_failure()
+                `);
+
+                await dbClient.query("COMMIT");
+            } catch (error) {
+                await dbClient.query("ROLLBACK");
+                throw error;
+            }
+        }
+
+        if (databaseVerified && patientId) {
+            await prisma.$transaction([
+                prisma.auditLog.deleteMany({
+                    where: {
+                        entityId: patientId,
+                        entityType: "PATIENT",
+                    },
+                }),
+                prisma.patient.deleteMany({
+                    where: { id: patientId },
+                }),
+            ]);
+        }
+    } finally {
+        try {
+            if (dbClient) {
+                await dbClient.end();
+            }
+        } finally {
+            await prisma.$disconnect();
+        }
+    }
+});
+
+test("patient status update rolls back when audit insertion fails", async () => {
+    const agent = request.agent(app);
+
+    // 1. Authenticate test administrator
+    const login = await agent
+        .post("/api/auth/login")
+        .send({
+            tenantSlug,
+            identifier: testEmail,
+            password: process.env.TEST_USER_PASSWORD,
+        })
+        .expect(200);
+
+    accessToken = login.body.accessToken;
+    assert.ok(accessToken);
+
+    // 2. Register temporary patient
+    const created = await agent
+        .post(`/api/hospitals/${hospitalId}/patients`)
+        .set("Authorization", `Bearer ${accessToken}`)
+        .send({
+            firstName: "Rollback",
+            lastName: "Test",
+            gender: "UNKNOWN",
+        })
+        .expect(201);
+
+    patientId = created.body.data.patient.id;
+
+    // 3. Capture original database state
+    const originalPatient = await prisma.patient.findUnique({
+        where: { id: patientId },
+    });
+
+    assert.ok(originalPatient);
+    assert.equal(originalPatient.status, "ACTIVE");
+
+    const originalAuditCount = await prisma.auditLog.count({
+        where: {
+            entityId: patientId,
+            entityType: "PATIENT",
+        },
+    });
+
+    // 4. Connect directly to the test database
+    dbClient = new Client({
+        connectionString: databaseUrl,
+        connectionTimeoutMillis: 5000,
+    });
+
+    await dbClient.connect();
+
+    const identityResult = await dbClient.query(`
+        SELECT
+            current_database() AS database_name,
+            current_user AS database_user
+    `);
+
+    assert.equal(
+        identityResult.rows[0].database_name,
+        "daetos_health_test"
+    );
+
+    assert.equal(
+        identityResult.rows[0].database_user,
+        "daetos_test_user"
+    );
+
+    // 5. Install a test-only audit failure trigger
+    await dbClient.query("BEGIN");
+
+    try {
+        await dbClient.query(`
+            CREATE FUNCTION public.test_patient_audit_failure()
+            RETURNS TRIGGER AS $$
+            BEGIN
+                IF NEW.action = 'PATIENT_STATUS_CHANGED'
+                   AND NEW."entityId" = TG_ARGV[0]
+                THEN
+                    RAISE EXCEPTION
+                        'TEST_FORCED_AUDIT_INSERT_FAILURE';
+                END IF;
+
+                RETURN NEW;
+            END;
+            $$ LANGUAGE plpgsql;
+        `);
+
+        // Patient ID is generated by PostgreSQL/Prisma.
+        assert.match(
+            patientId,
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+        );
+
+        await dbClient.query(`
+            CREATE TRIGGER test_patient_audit_failure_trigger
+            BEFORE INSERT ON public.audit_logs
+            FOR EACH ROW
+            EXECUTE FUNCTION
+                public.test_patient_audit_failure('${patientId}');
+        `);
+
+        await dbClient.query("COMMIT");
+        triggerCreated = true;
+    } catch (error) {
+        await dbClient.query("ROLLBACK");
+        throw error;
+    }
+
+    console.log("[ROLLBACK TEST] Audit failure trigger installed");
+
+    // 6. Attempt status update
+    await agent
+        .patch(
+            `/api/hospitals/${hospitalId}/patients/${patientId}/status`
+        )
+        .set("Authorization", `Bearer ${accessToken}`)
+        .send({ status: "INACTIVE" })
+        .expect(500);
+
+    // 7. Verify patient status was rolled back
+    const patientAfterFailure = await prisma.patient.findUnique({
+        where: { id: patientId },
+    });
+
+    assert.ok(patientAfterFailure);
+
+    assert.equal(
+        patientAfterFailure.status,
+        originalPatient.status,
+        "Patient status must remain unchanged"
+    );
+
+    // 8. Verify updatedAt was rolled back
+    assert.equal(
+        patientAfterFailure.updatedAt.getTime(),
+        originalPatient.updatedAt.getTime(),
+        "Patient updatedAt must remain unchanged"
+    );
+
+    // 9. Verify no additional audit record exists
+    const finalAuditCount = await prisma.auditLog.count({
+        where: {
+            entityId: patientId,
+            entityType: "PATIENT",
+        },
+    });
+
+    assert.equal(
+        finalAuditCount,
+        originalAuditCount,
+        "Audit count must remain unchanged"
+    );
+
+    console.log("[ROLLBACK TEST] Patient status unchanged");
+    console.log("[ROLLBACK TEST] Patient updatedAt unchanged");
+    console.log("[ROLLBACK TEST] Audit count unchanged");
+});

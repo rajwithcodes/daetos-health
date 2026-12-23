@@ -1,0 +1,85 @@
+# ==============================
+# Dependencies
+# ==============================
+node_modules/
+
+# ==============================
+# Environment Variables & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==============================
+# Build Outputs
+# ==============================
+dist/
+build/
+.next/
+out/
+.expo/
+
+# ==============================
+# Prisma Generated Client
+# ==============================
+backend/src/generated/prisma/
+
+# ==============================
+# Testing & Coverage
+# ==============================
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+response-*.json
+conflict-*.json
+
+# ==============================
+# Logs
+# ==============================
+logs/
+*.log
+
+# ==============================
+# Database Backups
+# ==============================
+backups/
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.sql.gz
+
+# ==============================
+# Local Patient Files & Uploads
+# ==============================
+uploads/
+storage/
+
+# ==============================
+# IDE & Editor
+# ==============================
+.vscode/
+.idea/
+*.swp
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Temporary Files
+# ==============================
+tmp/
+temp/
+*.tmp
