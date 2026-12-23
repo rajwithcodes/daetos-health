@@ -128,13 +128,114 @@ const login = async ({ tenantSlug, identifier, password, metadata = {} }) => {
     };
 };
 
-const refreshSession = async (refreshToken) => {
-    if (!refreshToken) {
-        throw new Error("Refresh token is required");
+const findConsumedRefreshToken = async (tokenHash) => {
+    return prisma.refreshTokenHistory.findUnique({
+        where: {
+            tokenHash,
+        },
+        select: {
+            id: true,
+            sessionId: true,
+            consumedAt: true,
+        },
+    });
+};
+
+const revokeCompromisedSession = async (sessionId) => {
+    return prisma.$transaction(async (tx) => {
+        const now = new Date();
+
+        // 1. Find the affected session.
+        const session = await tx.session.findUnique({
+            where: {
+                id: sessionId,
+            },
+            select: {
+                id: true,
+                userId: true,
+                user: {
+                    select: {
+                        tenantId: true,
+                    },
+                },
+            },
+        });
+
+        if (!session) {
+            return false;
+        }
+
+        // 2. Revoke only an active, unexpired session.
+        const result = await tx.session.updateMany({
+            where: {
+                id: session.id,
+                status: "ACTIVE",
+                expiresAt: {
+                    gt: now,
+                },
+            },
+            data: {
+                status: "REVOKED",
+                revokedAt: now,
+            },
+        });
+
+        if (result.count !== 1) {
+            return false;
+        }
+
+        // 3. Record the security incident.
+        await tx.auditLog.create({
+            data: {
+                userId: session.userId,
+                action: "REFRESH_TOKEN_REPLAY_DETECTED",
+                entityType: "SESSION",
+                entityId: session.id,
+                metadata: {
+                    tenantId: session.user.tenantId,
+                    reason: "CONSUMED_REFRESH_TOKEN_REUSED",
+                    previousStatus: "ACTIVE",
+                    newStatus: "REVOKED",
+                    revokedAt: now.toISOString(),
+                    userAttribution: "SESSION_OWNER",
+                },
+            },
+        });
+
+        // 4. Commit revocation and audit log together.
+        return true;
+    });
+};
+
+const rejectConsumedRefreshToken = async (tokenHash) => {
+    const consumedToken =
+        await findConsumedRefreshToken(tokenHash);
+
+    if (!consumedToken) {
+        return;
     }
 
+    await revokeCompromisedSession(
+        consumedToken.sessionId
+    );
+
+    throw new Error("Refresh token replay detected");
+};
+
+
+const refreshSession = async (refreshToken) => {
+    // 1. Validate refresh token format.
+    if (
+        typeof refreshToken !== "string" ||
+        !/^[a-f0-9]{128}$/.test(refreshToken)
+    ) {
+        throw new Error("Invalid or expired session");
+    }
+
+    // 2. Hash incoming refresh token.
     const oldHash = hashRefreshToken(refreshToken);
 
+    // 3. Find associated session.
     const session = await prisma.session.findUnique({
         where: {
             refreshTokenHash: oldHash,
@@ -148,8 +249,15 @@ const refreshSession = async (refreshToken) => {
         },
     });
 
+    // 4. Detect consumed refresh token.
+    if (!session) {
+        await rejectConsumedRefreshToken(oldHash);
+
+        throw new Error("Invalid or expired session");
+    }
+
+    // 5. Validate session, user and tenant status.
     if (
-        !session ||
         session.status !== "ACTIVE" ||
         session.expiresAt <= new Date() ||
         session.user.status !== "ACTIVE" ||
@@ -158,36 +266,78 @@ const refreshSession = async (refreshToken) => {
         throw new Error("Invalid or expired session");
     }
 
+    // 6. Generate replacement refresh token.
     const newRefreshToken = generateRefreshToken();
-    const newRefreshTokenHash = hashRefreshToken(newRefreshToken);
 
-    const newExpiresAt = new Date(
-        Date.now() + SESSION_DURATION_DAYS * 24 * 60 * 60 * 1000
+    const newRefreshTokenHash = hashRefreshToken(
+        newRefreshToken
     );
 
-    // Conditional update prevents reuse of an already-rotated token.
-    const result = await prisma.session.updateMany({
-        where: {
-            id: session.id,
-            refreshTokenHash: oldHash,
-            status: "ACTIVE",
-            expiresAt: {
-                gt: new Date(),
-            },
-        },
-        data: {
-            refreshTokenHash: newRefreshTokenHash,
-            expiresAt: newExpiresAt,
-        },
-    });
+    // 7. Atomic refresh token rotation.
+    const rotationSuccessful = await prisma.$transaction(
+        async (tx) => {
+            const now = new Date();
 
-    if (result.count !== 1) {
-        throw new Error("Session expired or refresh token already used");
+            const newExpiresAt = new Date(
+                now.getTime() +
+                SESSION_DURATION_DAYS * 24 * 60 * 60 * 1000
+            );
+
+            const result = await tx.session.updateMany({
+                where: {
+                    id: session.id,
+                    refreshTokenHash: oldHash,
+                    status: "ACTIVE",
+                    expiresAt: {
+                        gt: now,
+                    },
+                    user: {
+                        status: "ACTIVE",
+                        tenant: {
+                            status: "ACTIVE",
+                        },
+                    },
+                },
+                data: {
+                    refreshTokenHash: newRefreshTokenHash,
+                    expiresAt: newExpiresAt,
+                },
+            });
+
+            if (result.count !== 1) {
+                return false;
+            }
+
+            await tx.refreshTokenHistory.create({
+                data: {
+                    sessionId: session.id,
+                    tokenHash: oldHash,
+                    consumedAt: now,
+                },
+            });
+
+            return true;
+        }
+    );
+
+    // 8. Detect concurrent refresh token reuse.
+    if (!rotationSuccessful) {
+        await rejectConsumedRefreshToken(oldHash);
+
+        throw new Error("Invalid or expired session");
     }
 
-    const accessToken = createAccessToken(session.user, session.id);
-    const safeUser = await getUserWithRoles(session.user.id);
+    // 9. Generate access token after successful commit.
+    const accessToken = createAccessToken(
+        session.user,
+        session.id
+    );
 
+    const safeUser = await getUserWithRoles(
+        session.user.id
+    );
+
+    // 10. Return refreshed authentication credentials.
     return {
         accessToken,
         refreshToken: newRefreshToken,
@@ -195,6 +345,9 @@ const refreshSession = async (refreshToken) => {
         sessionId: session.id,
     };
 };
+
+
+
 
 module.exports = {
     login,
