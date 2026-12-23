@@ -1,5 +1,8 @@
 const prisma = require("../../config/database");
-const { comparePassword } = require("../../utils/password");
+const {
+    comparePassword,
+    DUMMY_PASSWORD_HASH,
+} = require("../../utils/password");
 
 const {
     generateAccessToken,
@@ -74,17 +77,24 @@ const login = async ({ tenantSlug, identifier, password, metadata = {} }) => {
         },
     });
 
-    // Same error for unknown user and wrong password.
-    if (!user || user.status !== "ACTIVE") {
-        throw new Error("Invalid credentials");
-    }
+    // Perform bcrypt comparison even when the user does not
+    // exist or is inactive to mitigate timing-based enumeration.
+    const isActiveUser = Boolean(
+        user && user.status === "ACTIVE"
+    );
+
+    const passwordHash = isActiveUser
+        ? user.passwordHash
+        : DUMMY_PASSWORD_HASH;
 
     const passwordMatches = await comparePassword(
         password,
-        user.passwordHash
+        passwordHash
     );
 
-    if (!passwordMatches) {
+    // Never authenticate an unknown or inactive user,
+    // regardless of the password comparison result.
+    if (!isActiveUser || !passwordMatches) {
         throw new Error("Invalid credentials");
     }
 
