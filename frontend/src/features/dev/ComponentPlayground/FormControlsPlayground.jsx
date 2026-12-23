@@ -68,6 +68,7 @@ function FormControlsPlayground({ Section, onSubmit }) {
                         <Input
                             id="demo-input-email"
                             type="email"
+                            autoComplete="email"
                             leftIcon={<Mail />}
                             rightIcon={<Check />}
                             defaultValue="demo@daetos.test"
@@ -121,6 +122,7 @@ function FormControlsPlayground({ Section, onSubmit }) {
                             }}
                             placeholder="Start typing"
                         />
+
 
                         <span className="dh-playground__field-hint">
                             Characters: {controlledValue.length}
@@ -339,6 +341,7 @@ function FormControlsPlayground({ Section, onSubmit }) {
                             id="demo-form-email"
                             name="email"
                             type="email"
+                            autoComplete="username"
                             defaultValue="demo@daetos.test"
                             required
                         />

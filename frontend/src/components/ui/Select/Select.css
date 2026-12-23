@@ -1,0 +1,292 @@
+/* =========================================
+   Daetos Health — Select
+   ========================================= */
+
+.dh-select {
+    --select-height: var(--control-height-md);
+    --select-padding-x: var(--space-3);
+    --select-font-size: var(--font-size-base);
+    --select-icon-size: 1rem;
+
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+    max-width: 100%;
+
+    vertical-align: middle;
+}
+
+/* =========================================
+   Native select control
+   ========================================= */
+
+.dh-select__control {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--select-height);
+
+    padding-block: var(--space-1);
+
+    padding-inline-start: var(--select-padding-x);
+
+    padding-inline-end: calc(var(--select-padding-x) * 2 + var(--select-icon-size));
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-input);
+
+    font-family: var(--font-family-base);
+    font-size: var(--select-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+
+    text-overflow: ellipsis;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+/* =========================================
+   Dropdown icon
+   ========================================= */
+
+.dh-select__icon {
+    position: absolute;
+
+    inset-inline-end: var(--select-padding-x);
+    top: 50%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--select-icon-size);
+    height: var(--select-icon-size);
+
+    color: var(--color-text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.dh-select__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================
+   Sizes
+   ========================================= */
+
+.dh-select--sm {
+    --select-height: var(--control-height-sm);
+    --select-padding-x: var(--space-2);
+    --select-font-size: var(--font-size-sm);
+    --select-icon-size: 0.875rem;
+}
+
+.dh-select--md {
+    --select-height: var(--control-height-md);
+    --select-padding-x: var(--space-3);
+    --select-font-size: var(--font-size-base);
+    --select-icon-size: 1rem;
+}
+
+.dh-select--lg {
+    --select-height: var(--control-height-lg);
+    --select-padding-x: var(--space-4);
+    --select-font-size: var(--font-size-base);
+    --select-icon-size: 1.125rem;
+}
+
+.dh-select--xl {
+    --select-height: var(--control-height-xl);
+    --select-padding-x: var(--space-4);
+    --select-font-size: var(--font-size-md);
+    --select-icon-size: 1.25rem;
+}
+
+/* =========================================
+   Full width
+   ========================================= */
+
+.dh-select--full-width {
+    display: flex;
+    width: 100%;
+}
+
+/* =========================================
+   Placeholder
+   ========================================= */
+
+.dh-select__control:has(option[value=""]:checked) {
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   Native options
+   ========================================= */
+
+.dh-select__control option,
+.dh-select__control optgroup {
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+}
+
+.dh-select__control option:disabled {
+    color: var(--color-text-disabled);
+}
+
+/* =========================================
+   Hover
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .dh-select:not(.dh-select--invalid) .dh-select__control:not(:disabled):hover {
+        border-color: var(--color-text-secondary);
+    }
+}
+
+/* =========================================
+   Focus
+   ========================================= */
+
+.dh-select__control:focus {
+    border-color: var(--color-focus-ring);
+    box-shadow: var(--shadow-focus);
+}
+
+.dh-select__control:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.dh-select__control:focus+.dh-select__icon {
+    color: var(--color-primary);
+}
+
+/* =========================================
+   Invalid state
+   ========================================= */
+
+.dh-select--invalid .dh-select__control {
+    border-color: var(--color-danger);
+}
+
+.dh-select--invalid .dh-select__icon {
+    color: var(--color-danger);
+}
+
+.dh-select--invalid .dh-select__control:focus {
+    border-color: var(--color-danger);
+}
+
+/* =========================================
+   Disabled state
+   ========================================= */
+
+.dh-select__control:disabled {
+    color: var(--color-text-disabled);
+    background-color: var(--color-surface-disabled);
+
+    border-color: var(--color-border);
+
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.dh-select__control:disabled+.dh-select__icon {
+    color: var(--color-text-disabled);
+}
+
+.dh-select--disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Touch devices
+   ========================================= */
+
+@media (pointer: coarse) {
+    .dh-select__control {
+        min-height: max(var(--select-height),
+                var(--control-touch-min-size));
+    }
+}
+
+/* =========================================
+   Mobile typography
+   Helps prevent automatic zoom on iOS
+   ========================================= */
+
+@media (max-width: 767px),
+(pointer: coarse) {
+    .dh-select__control {
+        font-size: max(var(--select-font-size),
+                1rem);
+    }
+}
+
+/* =========================================
+   Reduced motion
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dh-select__control {
+        transition: none;
+    }
+}
+
+/* =========================================
+   Windows high contrast / forced colors
+   ========================================= */
+
+@media (forced-colors: active) {
+    .dh-select__control {
+        appearance: auto;
+        -webkit-appearance: auto;
+
+        padding-inline-end: var(--select-padding-x);
+
+        border-color: CanvasText;
+    }
+
+    .dh-select__icon {
+        display: none;
+    }
+
+    .dh-select__control:focus {
+        box-shadow: none;
+    }
+
+    .dh-select__control:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    .dh-select--invalid .dh-select__control {
+        border-style: dashed;
+    }
+
+    .dh-select__control:disabled {
+        color: GrayText;
+        border-color: GrayText;
+    }
+}

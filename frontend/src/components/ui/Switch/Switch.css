@@ -1,0 +1,347 @@
+/* =========================================
+   Daetos Health — Switch
+   ========================================= */
+
+.dh-switch {
+    --switch-width: 2.5rem;
+    --switch-height: 1.375rem;
+    --switch-thumb-size: 1rem;
+    --switch-padding: 0.125rem;
+    --switch-font-size: var(--font-size-base);
+    --switch-control-height: var(--control-height-md);
+
+    --switch-thumb-travel: calc(var(--switch-width) - var(--switch-height));
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    min-width: var(--switch-control-height);
+    max-width: 100%;
+    min-height: var(--switch-control-height);
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-family-base);
+    font-size: var(--switch-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+
+    vertical-align: middle;
+
+    cursor: pointer;
+}
+
+/* =========================================
+   Control container
+   ========================================= */
+
+.dh-switch__control {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--switch-width);
+    height: var(--switch-height);
+}
+
+/* =========================================
+   Native checkbox input
+   ========================================= */
+
+.dh-switch__input {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    opacity: 0;
+
+    cursor: inherit;
+}
+
+/* =========================================
+   Switch track
+   ========================================= */
+
+.dh-switch__track {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: var(--color-text-muted);
+
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-full);
+
+    pointer-events: none;
+
+    transition: var(--transition-interactive);
+}
+
+/* =========================================
+   Sliding thumb
+   ========================================= */
+
+.dh-switch__thumb {
+    position: absolute;
+
+    top: 50%;
+    inset-inline-start: var(--switch-padding);
+
+    width: var(--switch-thumb-size);
+    height: var(--switch-thumb-size);
+
+    background-color: var(--color-surface);
+
+    border-radius: var(--radius-full);
+
+    box-shadow: var(--shadow-xs);
+
+    transform: translateY(-50%);
+
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+/* =========================================
+   Label
+   ========================================= */
+
+.dh-switch__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Sizes
+   ========================================= */
+
+.dh-switch--sm {
+    --switch-width: 2rem;
+    --switch-height: 1.125rem;
+    --switch-thumb-size: 0.75rem;
+    --switch-font-size: var(--font-size-sm);
+    --switch-control-height: var(--control-height-sm);
+}
+
+.dh-switch--md {
+    --switch-width: 2.5rem;
+    --switch-height: 1.375rem;
+    --switch-thumb-size: 1rem;
+    --switch-font-size: var(--font-size-base);
+    --switch-control-height: var(--control-height-md);
+}
+
+.dh-switch--lg {
+    --switch-width: 3rem;
+    --switch-height: 1.625rem;
+    --switch-thumb-size: 1.25rem;
+    --switch-font-size: var(--font-size-md);
+    --switch-control-height: var(--control-height-lg);
+}
+
+/* =========================================
+   Checked state
+   ========================================= */
+
+.dh-switch__input:checked+.dh-switch__track {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.dh-switch__input:checked+.dh-switch__track .dh-switch__thumb {
+    transform: translate(var(--switch-thumb-travel),
+            -50%);
+}
+
+/* =========================================
+   Right-to-left layout support
+   ========================================= */
+
+.dh-switch:dir(rtl) .dh-switch__input:checked+.dh-switch__track .dh-switch__thumb {
+    transform: translate(calc(var(--switch-thumb-travel) * -1),
+            -50%);
+}
+
+/* =========================================
+   Hover
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .dh-switch:not(.dh-switch--invalid):hover .dh-switch__input:not(:disabled):not(:checked)+.dh-switch__track {
+        background-color: var(--color-text-secondary);
+        border-color: var(--color-text-secondary);
+    }
+
+    .dh-switch:not(.dh-switch--invalid):hover .dh-switch__input:not(:disabled):checked+.dh-switch__track {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+    }
+}
+
+/* =========================================
+   Active interaction
+   ========================================= */
+
+.dh-switch:active .dh-switch__input:not(:disabled)+.dh-switch__track {
+    transform: scale(0.96);
+}
+
+/* =========================================
+   Keyboard focus
+   ========================================= */
+
+.dh-switch__input:focus-visible+.dh-switch__track {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+
+    box-shadow: var(--shadow-focus);
+}
+
+/* =========================================
+   Invalid state
+   ========================================= */
+
+.dh-switch--invalid .dh-switch__track {
+    background-color: var(--color-surface);
+    border-color: var(--color-danger);
+}
+
+.dh-switch--invalid .dh-switch__thumb {
+    background-color: var(--color-danger);
+}
+
+.dh-switch--invalid .dh-switch__input:checked+.dh-switch__track {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.dh-switch--invalid .dh-switch__input:checked+.dh-switch__track .dh-switch__thumb {
+    background-color: var(--color-on-danger);
+}
+
+/* =========================================
+   Disabled state
+   ========================================= */
+
+.dh-switch--disabled,
+.dh-switch:has(.dh-switch__input:disabled) {
+    color: var(--color-text-disabled);
+
+    cursor: not-allowed;
+}
+
+.dh-switch__input:disabled+.dh-switch__track {
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border-strong);
+}
+
+.dh-switch__input:disabled+.dh-switch__track .dh-switch__thumb {
+    background-color: var(--color-text-disabled);
+
+    box-shadow: none;
+}
+
+.dh-switch__input:disabled:checked+.dh-switch__track {
+    background-color: var(--color-text-disabled);
+    border-color: var(--color-text-disabled);
+}
+
+.dh-switch__input:disabled:checked+.dh-switch__track .dh-switch__thumb {
+    background-color: var(--color-surface);
+}
+
+/* =========================================
+   Touch devices
+   ========================================= */
+
+@media (pointer: coarse) {
+    .dh-switch {
+        min-width: var(--control-touch-min-size);
+
+        min-height: max(var(--switch-control-height),
+                var(--control-touch-min-size));
+    }
+}
+
+/* =========================================
+   Reduced motion
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dh-switch__track,
+    .dh-switch__thumb {
+        transition: none;
+    }
+
+    .dh-switch:active .dh-switch__input:not(:disabled)+.dh-switch__track {
+        transform: none;
+    }
+}
+
+/* =========================================
+   Forced colors / high contrast
+   ========================================= */
+
+@media (forced-colors: active) {
+    .dh-switch__track {
+        forced-color-adjust: none;
+
+        background-color: Canvas;
+        border-color: CanvasText;
+    }
+
+    .dh-switch__thumb {
+        forced-color-adjust: none;
+
+        background-color: CanvasText;
+
+        box-shadow: none;
+    }
+
+    .dh-switch__input:checked+.dh-switch__track {
+        background-color: Highlight;
+        border-color: Highlight;
+    }
+
+    .dh-switch__input:checked+.dh-switch__track .dh-switch__thumb {
+        background-color: HighlightText;
+    }
+
+    .dh-switch__input:focus-visible+.dh-switch__track {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+
+        box-shadow: none;
+    }
+
+    .dh-switch--invalid .dh-switch__track {
+        border-style: dashed;
+    }
+
+    .dh-switch__input:disabled+.dh-switch__track {
+        background-color: Canvas;
+        border-color: GrayText;
+    }
+
+    .dh-switch__input:disabled+.dh-switch__track .dh-switch__thumb {
+        background-color: GrayText;
+    }
+}

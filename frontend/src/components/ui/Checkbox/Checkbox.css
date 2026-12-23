@@ -1,0 +1,302 @@
+/* =========================================
+   Daetos Health — Checkbox
+   ========================================= */
+
+.dh-checkbox {
+    --checkbox-size: 1.125rem;
+    --checkbox-icon-size: 0.875rem;
+    --checkbox-font-size: var(--font-size-base);
+    --checkbox-height: var(--control-height-md);
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    min-width: var(--checkbox-height);
+    max-width: 100%;
+    min-height: var(--checkbox-height);
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-family-base);
+    font-size: var(--checkbox-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+
+    vertical-align: middle;
+
+    cursor: pointer;
+}
+
+/* =========================================
+   Control container
+   ========================================= */
+
+.dh-checkbox__control {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+}
+
+/* =========================================
+   Native input
+
+   Visually hidden while preserving native
+   keyboard, form and accessibility behavior.
+   ========================================= */
+
+.dh-checkbox__input {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    opacity: 0;
+
+    cursor: inherit;
+}
+
+/* =========================================
+   Visual indicator
+   ========================================= */
+
+.dh-checkbox__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--color-on-primary);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-sm);
+
+    pointer-events: none;
+
+    transition: var(--transition-interactive);
+}
+
+/* =========================================
+   Indicator icons
+   ========================================= */
+
+.dh-checkbox__check-icon,
+.dh-checkbox__minus-icon {
+    display: none;
+
+    width: var(--checkbox-icon-size);
+    height: var(--checkbox-icon-size);
+
+    stroke-width: 2.5;
+}
+
+/* =========================================
+   Label
+   ========================================= */
+
+.dh-checkbox__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Sizes
+   ========================================= */
+
+.dh-checkbox--sm {
+    --checkbox-size: 1rem;
+    --checkbox-icon-size: 0.75rem;
+    --checkbox-font-size: var(--font-size-sm);
+    --checkbox-height: var(--control-height-sm);
+}
+
+.dh-checkbox--md {
+    --checkbox-size: 1.125rem;
+    --checkbox-icon-size: 0.875rem;
+    --checkbox-font-size: var(--font-size-base);
+    --checkbox-height: var(--control-height-md);
+}
+
+.dh-checkbox--lg {
+    --checkbox-size: 1.25rem;
+    --checkbox-icon-size: 1rem;
+    --checkbox-font-size: var(--font-size-md);
+    --checkbox-height: var(--control-height-lg);
+}
+
+/* =========================================
+   Checked and indeterminate states
+   ========================================= */
+
+.dh-checkbox__input:checked+.dh-checkbox__indicator,
+.dh-checkbox__input:indeterminate+.dh-checkbox__indicator {
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.dh-checkbox__input:checked+.dh-checkbox__indicator .dh-checkbox__check-icon {
+    display: block;
+}
+
+.dh-checkbox__input:indeterminate+.dh-checkbox__indicator .dh-checkbox__check-icon {
+    display: none;
+}
+
+.dh-checkbox__input:indeterminate+.dh-checkbox__indicator .dh-checkbox__minus-icon {
+    display: block;
+}
+
+/* =========================================
+   Hover
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .dh-checkbox:not(.dh-checkbox--invalid):hover .dh-checkbox__input:not(:disabled):not(:checked):not(:indeterminate)+.dh-checkbox__indicator {
+        background-color: var(--color-primary-subtle);
+        border-color: var(--color-primary);
+    }
+
+    .dh-checkbox:not(.dh-checkbox--invalid):hover .dh-checkbox__input:not(:disabled):checked+.dh-checkbox__indicator,
+    .dh-checkbox:not(.dh-checkbox--invalid):hover .dh-checkbox__input:not(:disabled):indeterminate+.dh-checkbox__indicator {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+    }
+}
+
+/* =========================================
+   Active interaction
+   ========================================= */
+
+.dh-checkbox:active .dh-checkbox__input:not(:disabled)+.dh-checkbox__indicator {
+    transform: scale(0.94);
+}
+
+/* =========================================
+   Keyboard focus
+   ========================================= */
+
+.dh-checkbox__input:focus-visible+.dh-checkbox__indicator {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+
+    box-shadow: var(--shadow-focus);
+}
+
+/* =========================================
+   Invalid state
+   ========================================= */
+
+.dh-checkbox--invalid .dh-checkbox__indicator {
+    border-color: var(--color-danger);
+}
+
+.dh-checkbox--invalid .dh-checkbox__input:checked+.dh-checkbox__indicator,
+.dh-checkbox--invalid .dh-checkbox__input:indeterminate+.dh-checkbox__indicator {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+/* =========================================
+   Disabled state
+   ========================================= */
+
+.dh-checkbox--disabled,
+.dh-checkbox:has(.dh-checkbox__input:disabled) {
+    color: var(--color-text-disabled);
+
+    cursor: not-allowed;
+}
+
+.dh-checkbox__input:disabled+.dh-checkbox__indicator {
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border-strong);
+}
+
+.dh-checkbox__input:disabled:checked+.dh-checkbox__indicator,
+.dh-checkbox__input:disabled:indeterminate+.dh-checkbox__indicator {
+    color: var(--color-on-primary);
+    background-color: var(--color-text-disabled);
+    border-color: var(--color-text-disabled);
+}
+
+/* =========================================
+   Touch devices
+   ========================================= */
+
+@media (pointer: coarse) {
+    .dh-checkbox {
+        min-width: var(--control-touch-min-size);
+
+        min-height: max(var(--checkbox-height),
+                var(--control-touch-min-size));
+    }
+}
+
+/* =========================================
+   Reduced motion
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dh-checkbox__indicator {
+        transition: none;
+    }
+
+    .dh-checkbox:active .dh-checkbox__input:not(:disabled)+.dh-checkbox__indicator {
+        transform: none;
+    }
+}
+
+/* =========================================
+   Forced colors / high contrast
+   ========================================= */
+
+@media (forced-colors: active) {
+    .dh-checkbox__indicator {
+        forced-color-adjust: none;
+
+        color: HighlightText;
+        background-color: Canvas;
+        border-color: CanvasText;
+    }
+
+    .dh-checkbox__input:checked+.dh-checkbox__indicator,
+    .dh-checkbox__input:indeterminate+.dh-checkbox__indicator {
+        color: HighlightText;
+        background-color: Highlight;
+        border-color: Highlight;
+    }
+
+    .dh-checkbox__input:focus-visible+.dh-checkbox__indicator {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+
+        box-shadow: none;
+    }
+
+    .dh-checkbox--invalid .dh-checkbox__indicator {
+        border-style: dashed;
+    }
+
+    .dh-checkbox__input:disabled+.dh-checkbox__indicator {
+        color: GrayText;
+        background-color: Canvas;
+        border-color: GrayText;
+    }
+}

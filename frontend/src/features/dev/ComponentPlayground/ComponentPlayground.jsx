@@ -15,7 +15,7 @@ import {
 import Button from "../../../components/ui/Button";
 import IconButton from "../../../components/ui/IconButton";
 import FormControlsPlayground from "./FormControlsPlayground";
-
+import SelectionControlsPlayground from "./SelectionControlsPlayground";
 import "./ComponentPlayground.css";
 
 const BUTTON_VARIANTS = [
@@ -375,6 +375,14 @@ function ComponentPlayground() {
                     Section={PlaygroundSection}
                     onSubmit={handleSubmit}
                 />
+
+
+                <SelectionControlsPlayground
+                    Section={PlaygroundSection}
+                    onSubmit={handleSubmit}
+                />
+
+
 
                 {/* Interaction verification */}
 
