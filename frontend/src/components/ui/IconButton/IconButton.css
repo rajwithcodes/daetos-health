@@ -1,0 +1,46 @@
+/* ========================================
+   DAETOS HEALTH — ICON BUTTON
+   ======================================== */
+
+.dh-button.dh-icon-button {
+    width: var(--button-height);
+    min-width: var(--button-height);
+    height: var(--button-height);
+    min-height: var(--button-height);
+
+    padding: 0;
+    gap: 0;
+
+    flex-shrink: 0;
+}
+
+/* Hide the unused text container */
+
+.dh-icon-button .dh-button__label {
+    display: none;
+}
+
+/* Icon alignment */
+
+.dh-icon-button .dh-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========================================
+   TOUCH ACCESSIBILITY
+   ======================================== */
+
+@media (pointer: coarse) {
+    .dh-button.dh-icon-button {
+        width: max(var(--button-height),
+                var(--control-touch-min-size));
+
+        height: max(var(--button-height),
+                var(--control-touch-min-size));
+
+        min-width: var(--control-touch-min-size);
+        min-height: var(--control-touch-min-size);
+    }
+}

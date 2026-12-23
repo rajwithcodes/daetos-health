@@ -1,0 +1,212 @@
+/* ========================================
+   DAETOS HEALTH — COMPONENT PLAYGROUND
+   ======================================== */
+
+.dh-playground {
+    width: 100%;
+    max-width: 80rem;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin-inline: auto;
+    padding: var(--layout-page-padding);
+
+    color: var(--color-text-primary);
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.dh-playground__header {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+}
+
+.dh-playground__eyebrow {
+    color: var(--color-secondary);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wider);
+}
+
+.dh-playground__header h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.dh-playground__header p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+}
+
+/* ========================================
+   SECTION LAYOUT
+   ======================================== */
+
+.dh-playground__sections {
+    display: grid;
+
+    grid-template-columns: repeat(2,
+            minmax(0, 1fr));
+
+    gap: var(--space-5);
+}
+
+.dh-playground__section {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-4);
+
+    min-width: 0;
+
+    padding: var(--space-5);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+}
+
+.dh-playground__section-header {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-1);
+}
+
+.dh-playground__section-header h2 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.dh-playground__section-header p {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+/* ========================================
+   COMPONENT DEMONSTRATION
+   ======================================== */
+
+.dh-playground__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space-3);
+
+    min-width: 0;
+}
+
+.dh-playground__width-demo {
+    width: 100%;
+    max-width: 24rem;
+}
+
+/* ========================================
+   INTERACTION METRICS
+   ======================================== */
+
+.dh-playground__metrics {
+    display: grid;
+
+    grid-template-columns: repeat(2,
+            minmax(0, 1fr));
+
+    gap: var(--space-3);
+}
+
+.dh-playground__metric {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-1);
+
+    min-width: 0;
+    padding: var(--space-3);
+
+    background-color: var(--color-surface-subtle);
+
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+}
+
+.dh-playground__metric span {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+}
+
+.dh-playground__metric strong {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.dh-playground__metric:last-child {
+    grid-column: 1 / -1;
+}
+
+.dh-playground__metric:last-child strong {
+    font-size: var(--font-size-base);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.dh-playground__footer {
+    margin-top: var(--space-8);
+    padding-block: var(--space-4);
+
+    color: var(--color-text-muted);
+
+    border-top: 1px solid var(--color-border);
+
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+
+@media (max-width: 1023px) {
+    .dh-playground__sections {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .dh-playground__header {
+        margin-bottom: var(--space-5);
+    }
+
+    .dh-playground__header h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .dh-playground__sections {
+        gap: var(--space-4);
+    }
+
+    .dh-playground__section {
+        padding: var(--space-4);
+    }
+
+    .dh-playground__row {
+        gap: var(--space-2);
+    }
+}

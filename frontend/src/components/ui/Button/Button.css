@@ -1,0 +1,259 @@
+/* ========================================
+   DAETOS HEALTH — BUTTON
+   ======================================== */
+
+/* Base */
+
+.dh-button {
+    --button-background: var(--color-primary);
+    --button-background-hover: var(--color-primary-hover);
+    --button-background-active: var(--color-primary-active);
+    --button-color: var(--color-on-primary);
+    --button-border: transparent;
+    --button-border-hover: transparent;
+
+    --button-height: var(--control-height-md);
+    --button-padding-x: var(--space-4);
+    --button-font-size: var(--font-size-base);
+    --button-icon-size: 1rem;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-2);
+
+    min-height: var(--button-height);
+    min-width: 0;
+    max-width: 100%;
+
+    padding: var(--space-2) var(--button-padding-x);
+
+    color: var(--button-color);
+    background-color: var(--button-background);
+
+    border: 1px solid var(--button-border);
+    border-radius: var(--radius-button);
+
+    font-family: var(--font-family-base);
+    font-size: var(--button-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition: var(--transition-interactive);
+}
+
+/* ========================================
+   VARIANTS
+   ======================================== */
+
+/* Primary */
+
+.dh-button--primary {
+    --button-background: var(--color-primary);
+    --button-background-hover: var(--color-primary-hover);
+    --button-background-active: var(--color-primary-active);
+    --button-color: var(--color-on-primary);
+}
+
+/* Secondary */
+
+.dh-button--secondary {
+    --button-background: var(--color-surface);
+    --button-background-hover: var(--color-surface-hover);
+    --button-background-active: var(--color-surface-disabled);
+    --button-color: var(--color-text-primary);
+    --button-border: var(--color-border-control);
+    --button-border-hover: var(--color-text-muted);
+}
+
+/* Soft */
+
+.dh-button--soft {
+    --button-background: var(--color-primary-subtle);
+    --button-background-hover: var(--color-primary-border);
+    --button-background-active: var(--color-selection);
+    --button-color: var(--color-primary);
+}
+
+/* Ghost */
+
+.dh-button--ghost {
+    --button-background: transparent;
+    --button-background-hover: var(--color-surface-hover);
+    --button-background-active: var(--color-surface-disabled);
+    --button-color: var(--color-text-secondary);
+}
+
+/* Danger */
+
+.dh-button--danger {
+    --button-background: var(--color-danger);
+    --button-background-hover: var(--color-danger-hover);
+    --button-background-active: var(--color-danger-hover);
+    --button-color: var(--color-on-danger);
+}
+
+/* ========================================
+   SIZES
+   ======================================== */
+
+.dh-button--sm {
+    --button-height: var(--control-height-sm);
+    --button-padding-x: var(--space-3);
+    --button-font-size: var(--font-size-sm);
+    --button-icon-size: 0.875rem;
+
+    padding-block: var(--space-1);
+}
+
+.dh-button--md {
+    --button-height: var(--control-height-md);
+    --button-padding-x: var(--space-4);
+    --button-font-size: var(--font-size-base);
+    --button-icon-size: 1rem;
+}
+
+.dh-button--lg {
+    --button-height: var(--control-height-lg);
+    --button-padding-x: var(--space-5);
+    --button-font-size: var(--font-size-base);
+    --button-icon-size: 1.125rem;
+}
+
+.dh-button--xl {
+    --button-height: var(--control-height-xl);
+    --button-padding-x: var(--space-6);
+    --button-font-size: var(--font-size-md);
+    --button-icon-size: 1.25rem;
+}
+
+/* ========================================
+   INTERACTION STATES
+   ======================================== */
+
+/* Hover only on supported devices */
+
+@media (hover: hover) {
+    .dh-button:not(:disabled):hover {
+        background-color: var(--button-background-hover);
+        border-color: var(--button-border-hover);
+    }
+}
+
+/* Press feedback */
+
+.dh-button:not(:disabled):active {
+    background-color: var(--button-background-active);
+    transform: scale(0.98);
+}
+
+/* Keyboard focus */
+
+.dh-button:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+
+/* Disabled */
+
+.dh-button:disabled:not(.dh-button--loading) {
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border);
+
+    cursor: not-allowed;
+}
+
+/* Loading */
+
+.dh-button--loading {
+    cursor: progress;
+}
+
+/* Full width */
+
+.dh-button--full-width {
+    width: 100%;
+}
+
+/* ========================================
+   INTERNAL ELEMENTS
+   ======================================== */
+
+.dh-button__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dh-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--button-icon-size);
+    height: var(--button-icon-size);
+
+    flex-shrink: 0;
+}
+
+.dh-button__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.dh-button__spinner {
+    animation: dh-button-spin 800ms linear infinite;
+}
+
+@keyframes dh-button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   RESPONSIVE AND ACCESSIBILITY
+   ======================================== */
+
+@media (pointer: coarse) {
+    .dh-button {
+        min-height: var(--control-touch-min-size);
+        min-width: var(--control-touch-min-size);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dh-button {
+        transition: none;
+    }
+
+    .dh-button:not(:disabled):active {
+        transform: none;
+    }
+
+    .dh-button__spinner {
+        animation: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .dh-button {
+        border: 1px solid ButtonText;
+    }
+
+    .dh-button:disabled {
+        color: GrayText;
+        border-color: GrayText;
+    }
+
+    .dh-button:focus-visible {
+        outline-color: Highlight;
+    }
+}
