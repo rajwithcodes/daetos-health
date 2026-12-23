@@ -1,0 +1,24 @@
+/* ========================================
+   DAETOS HEALTH — GLOBAL DESIGN SYSTEM
+   ======================================== */
+
+/* Local fonts */
+
+@import "./base/fonts.css";
+
+/* Design tokens */
+
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/layout.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadows.css";
+@import "./tokens/motion.css";
+@import "./tokens/z-index.css";
+
+/* Application foundations */
+
+@import "./base/reset.css";
+@import "./base/global.css";
+@import "./base/accessibility.css";

@@ -1,0 +1,89 @@
+:root {
+    color-scheme: light;
+
+    /* Primary brand */
+    --color-primary: #1d4ed8;
+    --color-primary-hover: #1e40af;
+    --color-primary-active: #1e3a8a;
+    --color-primary-subtle: #eff6ff;
+    --color-primary-border: #bfdbfe;
+    --color-on-primary: #ffffff;
+
+    /* Secondary brand */
+    --color-secondary: #0f766e;
+    --color-secondary-hover: #115e59;
+    --color-secondary-active: #134e4a;
+    --color-secondary-subtle: #f0fdfa;
+    --color-on-secondary: #ffffff;
+
+    /* Application surfaces */
+    --color-background: #f4f7fa;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f8fafc;
+    --color-surface-hover: #f1f5f9;
+    --color-surface-selected: #eff6ff;
+    --color-surface-disabled: #e9eef3;
+
+    /* Typography */
+    --color-text-primary: #172b3a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+    --color-text-disabled: #94a3b8;
+    --color-text-inverse: #ffffff;
+    --color-text-link: #1d4ed8;
+
+    /* Borders */
+    --color-border: #dce4eb;
+    --color-border-subtle: #edf1f5;
+    --color-border-strong: #94a3b8;
+    --color-border-control: #7b8b9b;
+
+    /* Navigation */
+    --color-sidebar: #142638;
+    --color-sidebar-text: #c4d1db;
+    --color-sidebar-text-muted: #9db1c0;
+    --color-sidebar-text-active: #ffffff;
+    --color-sidebar-hover: #20394d;
+    --color-sidebar-active: #28475d;
+    --color-sidebar-indicator: #5eead4;
+    --color-sidebar-border: #3c5060;
+
+    /* Success */
+    --color-success: #166534;
+    --color-success-subtle: #f0fdf4;
+    --color-success-border: #bbf7d0;
+
+    /* Warning */
+    --color-warning: #92400e;
+    --color-warning-subtle: #fffbeb;
+    --color-warning-border: #fde68a;
+
+    /* Danger */
+    --color-danger: #b91c1c;
+    --color-danger-hover: #991b1b;
+    --color-danger-subtle: #fef2f2;
+    --color-danger-border: #fecaca;
+    --color-on-danger: #ffffff;
+
+    /* Information */
+    --color-info: #1e40af;
+    --color-info-subtle: #eff6ff;
+    --color-info-border: #bfdbfe;
+
+    /* Interaction */
+    --color-focus-ring: #2563eb;
+    --color-overlay: rgb(15 23 42 / 55%);
+    --color-selection: #dbeafe;
+
+    /* Skeleton loading */
+    --color-skeleton-base: #e2e8f0;
+    --color-skeleton-highlight: #f1f5f9;
+
+    /* Data visualization */
+    --color-chart-1: #1d4ed8;
+    --color-chart-2: #0f766e;
+    --color-chart-3: #7c3aed;
+    --color-chart-4: #b45309;
+    --color-chart-5: #be185d;
+    --color-chart-6: #475569;
+}

@@ -1,0 +1,56 @@
+:root {
+    /* Hospital application shell */
+    --layout-sidebar-width: 16rem;
+    --layout-sidebar-collapsed-width: 4.5rem;
+    --layout-navbar-height: 4rem;
+
+    /* Workspace */
+    --layout-page-padding: var(--space-6);
+    --layout-section-gap: var(--space-6);
+    --layout-grid-gap: var(--space-4);
+
+    /* Content containers */
+    --layout-content-max-width: 100rem;
+    --layout-public-max-width: 80rem;
+    --layout-auth-max-width: 28rem;
+    --layout-form-max-width: 48rem;
+
+    /* Interactive control heights */
+    --control-height-sm: 2rem;
+    --control-height-md: 2.5rem;
+    --control-height-lg: 2.75rem;
+    --control-height-xl: 3rem;
+    --control-touch-min-size: 2.75rem;
+
+    /* Data tables */
+    --table-header-height: 2.75rem;
+    --table-row-height: 3rem;
+    --table-row-height-compact: 2.5rem;
+
+    /* Dialogs */
+    --dialog-width-sm: 25rem;
+    --dialog-width-md: 35rem;
+    --dialog-width-lg: 50rem;
+    --dialog-width-xl: 65rem;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    :root {
+        --layout-page-padding: var(--space-5);
+        --layout-section-gap: var(--space-5);
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    :root {
+        --layout-navbar-height: 3.5rem;
+        --layout-page-padding: var(--space-4);
+        --layout-section-gap: var(--space-4);
+        --layout-grid-gap: var(--space-3);
+
+        --control-height-md: 2.75rem;
+        --control-height-lg: 3rem;
+    }
+}

@@ -1,0 +1,86 @@
+/* Keyboard focus */
+
+:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+
+/* Accessible focus on dark navigation surfaces */
+
+[data-surface="dark"] :focus-visible {
+    outline-color: var(--color-sidebar-indicator);
+}
+
+/* Screen reader only content */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip navigation */
+
+.skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: var(--z-skip-link);
+
+    padding: var(--space-3) var(--space-4);
+
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+
+    transform: translateY(calc(-100% - 2rem));
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    color: var(--color-on-primary);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Windows High Contrast and forced colors */
+
+@media (forced-colors: active) {
+    :focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+    }
+
+    [data-surface="dark"] :focus-visible {
+        outline-color: Highlight;
+    }
+
+    .skip-link {
+        border: 2px solid ButtonText;
+    }
+}

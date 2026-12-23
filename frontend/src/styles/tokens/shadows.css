@@ -1,0 +1,31 @@
+:root {
+    --shadow-none: none;
+
+    --shadow-xs:
+        0 1px 2px rgb(15 23 42 / 4%);
+
+    --shadow-sm:
+        0 1px 3px rgb(15 23 42 / 6%),
+        0 1px 2px rgb(15 23 42 / 4%);
+
+    --shadow-md:
+        0 4px 8px rgb(15 23 42 / 6%),
+        0 2px 4px rgb(15 23 42 / 4%);
+
+    --shadow-lg:
+        0 10px 24px rgb(15 23 42 / 10%),
+        0 4px 8px rgb(15 23 42 / 5%);
+
+    --shadow-xl:
+        0 20px 40px rgb(15 23 42 / 14%),
+        0 8px 16px rgb(15 23 42 / 6%);
+
+    /* Semantic elevation */
+    --shadow-card: var(--shadow-xs);
+    --shadow-dropdown: var(--shadow-lg);
+    --shadow-dialog: var(--shadow-xl);
+    --shadow-toast: var(--shadow-lg);
+
+    --shadow-focus:
+        0 0 0 3px rgb(37 99 235 / 20%);
+}

@@ -1,0 +1,146 @@
+html {
+    font-size: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    isolation: isolate;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: var(--font-size-3xl);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+}
+
+h4 {
+    font-size: var(--font-size-md);
+}
+
+h5,
+h6 {
+    font-size: var(--font-size-base);
+}
+
+p {
+    line-height: var(--line-height-normal);
+    overflow-wrap: anywhere;
+}
+
+small {
+    font-size: var(--font-size-xs);
+}
+
+strong,
+b {
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Links */
+
+a {
+    color: var(--color-text-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+/* Code and technical values */
+
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-family-mono);
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Form defaults */
+
+input,
+select,
+textarea {
+    accent-color: var(--color-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+textarea {
+    min-height: 5rem;
+}
+
+/* Text selection */
+
+::selection {
+    color: var(--color-text-primary);
+    background-color: var(--color-selection);
+}
+
+/* Numeric data alignment */
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive typography */
+
+@media (max-width: 767px) {
+    h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    h2 {
+        font-size: var(--font-size-lg);
+    }
+}

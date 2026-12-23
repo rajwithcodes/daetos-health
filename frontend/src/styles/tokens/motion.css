@@ -1,0 +1,46 @@
+:root {
+    /* Duration */
+    --duration-instant: 0ms;
+    --duration-fast: 120ms;
+    --duration-normal: 180ms;
+    --duration-medium: 240ms;
+    --duration-slow: 320ms;
+
+    /* Easing */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-linear: linear;
+
+    /* Reusable transitions */
+    --transition-fast:
+        var(--duration-fast) var(--ease-standard);
+
+    --transition-normal:
+        var(--duration-normal) var(--ease-standard);
+
+    --transition-medium:
+        var(--duration-medium) var(--ease-standard);
+
+    --transition-color:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+
+    --transition-interactive:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+/* Respect operating system accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-normal: 0ms;
+        --duration-medium: 0ms;
+        --duration-slow: 0ms;
+    }
+}

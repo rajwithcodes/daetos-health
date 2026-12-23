@@ -1,0 +1,15 @@
+:root {
+    --z-base: 0;
+    --z-raised: 10;
+    --z-sticky: 100;
+    --z-navbar: 200;
+    --z-sidebar: 300;
+    --z-dropdown: 400;
+    --z-overlay: 500;
+    --z-drawer: 600;
+    --z-modal: 700;
+    --z-popover: 800;
+    --z-toast: 900;
+    --z-tooltip: 1000;
+    --z-skip-link: 1100;
+}
