@@ -5,21 +5,26 @@ const authenticate = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        // Authorization header must be a string.
+        if (typeof authHeader !== "string") {
             return res.status(401).json({
                 success: false,
                 message: "Authentication required",
             });
         }
 
-        const token = authHeader.split(" ")[1];
+        // Validate the complete Bearer authorization header.
+        const bearerMatch = /^Bearer +([^\s,]+)$/i.exec(authHeader);
 
-        if (!token) {
+        if (!bearerMatch) {
             return res.status(401).json({
                 success: false,
-                message: "Invalid access token",
+                message: "Authentication required",
             });
         }
+
+        // Extract the single access token.
+        const token = bearerMatch[1];
 
         const decoded = verifyAccessToken(token);
 
