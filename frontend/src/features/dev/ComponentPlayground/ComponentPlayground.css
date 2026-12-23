@@ -210,3 +210,43 @@
         gap: var(--space-2);
     }
 }
+
+/* ========================================
+   FORM CONTROL DEMONSTRATIONS
+   ======================================== */
+
+.dh-playground__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.dh-playground__field {
+    display: grid;
+
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.dh-playground__field label {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.dh-playground__field-hint {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-xs);
+}
+
+.dh-playground__field-error {
+    color: var(--color-danger);
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    overflow-wrap: anywhere;
+}

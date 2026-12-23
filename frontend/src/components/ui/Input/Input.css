@@ -1,0 +1,266 @@
+/* ========================================
+   DAETOS HEALTH — INPUT
+   ======================================== */
+
+/* Base */
+
+.dh-input {
+    --input-height: var(--control-height-md);
+    --input-padding-x: var(--space-3);
+    --input-font-size: var(--font-size-base);
+    --input-icon-size: 1rem;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    min-height: var(--input-height);
+    min-width: 0;
+    max-width: 100%;
+
+    padding-inline: var(--input-padding-x);
+
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-input);
+
+    transition:
+        border-color var(--transition-fast),
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+/* ========================================
+   NATIVE INPUT CONTROL
+   ======================================== */
+
+.dh-input__control {
+    display: block;
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: calc(var(--input-height) - 2px);
+
+    padding: var(--space-1) 0;
+
+    color: inherit;
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    font-family: var(--font-family-base);
+    font-size: var(--input-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+
+    outline: none;
+}
+
+.dh-input__control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+/* Focus indication is provided by the wrapper */
+
+.dh-input__control:focus,
+.dh-input__control:focus-visible {
+    outline: none;
+}
+
+/* ========================================
+   SIZES
+   ======================================== */
+
+.dh-input--sm {
+    --input-height: var(--control-height-sm);
+    --input-padding-x: var(--space-2);
+    --input-font-size: var(--font-size-sm);
+    --input-icon-size: 0.875rem;
+}
+
+.dh-input--md {
+    --input-height: var(--control-height-md);
+    --input-padding-x: var(--space-3);
+    --input-font-size: var(--font-size-base);
+    --input-icon-size: 1rem;
+}
+
+.dh-input--lg {
+    --input-height: var(--control-height-lg);
+    --input-padding-x: var(--space-4);
+    --input-font-size: var(--font-size-base);
+    --input-icon-size: 1.125rem;
+}
+
+.dh-input--xl {
+    --input-height: var(--control-height-xl);
+    --input-padding-x: var(--space-4);
+    --input-font-size: var(--font-size-md);
+    --input-icon-size: 1.25rem;
+}
+
+/* ========================================
+   WIDTH
+   ======================================== */
+
+.dh-input--full-width {
+    display: flex;
+    width: 100%;
+}
+
+/* ========================================
+   INTERACTION STATES
+   ======================================== */
+
+/* Hover */
+
+@media (hover: hover) {
+
+    .dh-input:not(.dh-input--disabled):not(.dh-input--readonly):not(.dh-input--invalid):hover {
+        border-color: var(--color-text-muted);
+    }
+}
+
+/* Focus */
+
+.dh-input:not(.dh-input--disabled):focus-within {
+    border-color: var(--color-focus-ring);
+    box-shadow: var(--shadow-focus);
+}
+
+/* Read-only */
+
+.dh-input--readonly {
+    background-color: var(--color-surface-subtle);
+}
+
+.dh-input--readonly .dh-input__control {
+    cursor: text;
+}
+
+/* Invalid */
+
+.dh-input--invalid {
+    border-color: var(--color-danger);
+}
+
+.dh-input--invalid:not(.dh-input--disabled):focus-within {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+/* Disabled */
+
+.dh-input--disabled {
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border);
+
+    cursor: not-allowed;
+}
+
+.dh-input--disabled .dh-input__control {
+    color: inherit;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* ========================================
+   DECORATIVE ICONS
+   ======================================== */
+
+.dh-input__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--input-icon-size);
+    height: var(--input-icon-size);
+
+    color: var(--color-text-muted);
+
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.dh-input__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.dh-input--invalid:not(.dh-input--disabled) .dh-input__icon {
+    color: var(--color-danger);
+}
+
+/* ========================================
+   RESPONSIVE AND TOUCH ACCESSIBILITY
+   ======================================== */
+
+@media (pointer: coarse) {
+    .dh-input {
+        min-height: max(var(--input-height),
+                var(--control-touch-min-size));
+    }
+
+    .dh-input__control {
+        min-height: calc(max(var(--input-height),
+                    var(--control-touch-min-size)) - 2px);
+    }
+}
+
+/* Prevent automatic input zoom on mobile Safari */
+
+@media (max-width: 767px) {
+    .dh-input__control {
+        font-size: max(var(--input-font-size),
+                1rem);
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .dh-input {
+        transition: none;
+    }
+}
+
+/* ========================================
+   WINDOWS HIGH CONTRAST
+   ======================================== */
+
+@media (forced-colors: active) {
+    .dh-input {
+        border-color: ButtonText;
+    }
+
+    .dh-input:focus-within {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+        box-shadow: none;
+    }
+
+    .dh-input--disabled {
+        color: GrayText;
+        border-color: GrayText;
+    }
+
+    .dh-input--invalid:not(.dh-input--disabled) {
+        border-style: dashed;
+    }
+}
+
+.dh-input__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}

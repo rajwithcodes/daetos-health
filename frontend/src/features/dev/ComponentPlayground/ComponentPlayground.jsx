@@ -14,6 +14,7 @@ import {
 
 import Button from "../../../components/ui/Button";
 import IconButton from "../../../components/ui/IconButton";
+import FormControlsPlayground from "./FormControlsPlayground";
 
 import "./ComponentPlayground.css";
 
@@ -370,6 +371,10 @@ function ComponentPlayground() {
                         </Button>
                     </div>
                 </PlaygroundSection>
+                <FormControlsPlayground
+                    Section={PlaygroundSection}
+                    onSubmit={handleSubmit}
+                />
 
                 {/* Interaction verification */}
 

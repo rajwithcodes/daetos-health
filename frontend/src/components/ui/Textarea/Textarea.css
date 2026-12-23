@@ -1,0 +1,169 @@
+/* ========================================
+   DAETOS HEALTH — TEXTAREA
+   ======================================== */
+
+/* Base */
+
+.dh-textarea {
+    --textarea-font-size: var(--font-size-base);
+    --textarea-padding-x: var(--space-3);
+    --textarea-padding-y: var(--space-3);
+
+    display: block;
+
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--control-height-xl);
+
+    padding:
+        var(--textarea-padding-y) var(--textarea-padding-x);
+
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-input);
+
+    font-family: var(--font-family-base);
+    font-size: var(--textarea-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-relaxed);
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+/* Placeholder */
+
+.dh-textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+/* ========================================
+   SIZES
+   ======================================== */
+
+.dh-textarea--sm {
+    --textarea-font-size: var(--font-size-sm);
+    --textarea-padding-x: var(--space-3);
+    --textarea-padding-y: var(--space-2);
+}
+
+.dh-textarea--md {
+    --textarea-font-size: var(--font-size-base);
+}
+
+.dh-textarea--lg {
+    --textarea-font-size: var(--font-size-base);
+    --textarea-padding-x: var(--space-4);
+    --textarea-padding-y: var(--space-3);
+}
+
+.dh-textarea--xl {
+    --textarea-font-size: var(--font-size-md);
+    --textarea-padding-x: var(--space-4);
+    --textarea-padding-y: var(--space-4);
+}
+
+/* ========================================
+   WIDTH AND RESIZE
+   ======================================== */
+
+.dh-textarea--full-width {
+    width: 100%;
+}
+
+.dh-textarea--resize-vertical {
+    resize: vertical;
+}
+
+.dh-textarea--resize-none {
+    resize: none;
+}
+
+/* ========================================
+   INTERACTION STATES
+   ======================================== */
+
+@media (hover: hover) {
+    .dh-textarea:not(:disabled):not(:read-only):not(.dh-textarea--invalid):hover {
+        border-color: var(--color-text-secondary);
+    }
+}
+
+/* Focus */
+
+.dh-textarea:focus {
+    border-color: var(--color-focus-ring);
+    box-shadow: var(--shadow-focus);
+}
+
+.dh-textarea:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Invalid */
+
+.dh-textarea--invalid {
+    border-color: var(--color-danger);
+}
+
+.dh-textarea--invalid:focus {
+    border-color: var(--color-danger);
+}
+
+/* Read-only */
+
+.dh-textarea--readonly {
+    background-color: var(--color-surface-subtle);
+}
+
+/* Disabled */
+
+.dh-textarea--disabled {
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border);
+
+    cursor: not-allowed;
+    resize: none;
+}
+
+/* ========================================
+   RESPONSIVE AND ACCESSIBILITY
+   ======================================== */
+
+@media (max-width: 767px),
+(pointer: coarse) {
+    .dh-textarea {
+        font-size: max(var(--textarea-font-size),
+                1rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dh-textarea {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .dh-textarea {
+        border-color: CanvasText;
+    }
+
+    .dh-textarea:disabled {
+        color: GrayText;
+        border-color: GrayText;
+    }
+
+    .dh-textarea:focus-visible {
+        outline-color: Highlight;
+    }
+}
